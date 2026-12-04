@@ -11,6 +11,7 @@ New top navigation bar. Only `src/components/Navbar.jsx` changed in the app.
 - Mobile: name plus a Menu button that opens a full-screen menu with the links and the WhatsApp button.
 - Section jumps stop below the bar (`scroll-padding-top`).
 - Removed the window scroll listener and the framer-motion use in the navbar.
+- Review fixes: wheel scrolling over the open menu no longer moves the page behind it, and the menu never locks scrolling on wide screens.
 - The mobile bottom tab bar is unchanged.
 
 Checks: `npm run build` passes. Viewed at 1440, 1024, 768, 390 and 375px wide.

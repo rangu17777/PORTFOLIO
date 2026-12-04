@@ -55,6 +55,12 @@ const Navbar = () => {
     // While the mobile menu is open: lock the page, close on Escape or when the screen widens.
     useEffect(() => {
         if (!open) return;
+        // The panel is hidden on wide screens, so never take the scroll lock there.
+        const wide = window.matchMedia('(min-width: 768px)');
+        if (wide.matches) {
+            setOpen(false);
+            return;
+        }
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
 
@@ -63,7 +69,6 @@ const Navbar = () => {
             setOpen(false);
             toggleRef.current?.focus();
         };
-        const wide = window.matchMedia('(min-width: 768px)');
         const onWide = () => wide.matches && setOpen(false);
 
         document.addEventListener('keydown', onKeyDown);
@@ -86,7 +91,7 @@ const Navbar = () => {
             <style>{styles}</style>
 
             {/* Above the mobile tab bar only while the menu is open, so page modals still cover the bar. */}
-            <header className={`fixed inset-x-0 top-0 border-b border-white/10 bg-[#050505]/95 backdrop-blur-md ${open ? 'z-[70]' : 'z-50'}`}>
+            <header data-lenis-prevent={open || undefined} className={`fixed inset-x-0 top-0 border-b border-white/10 bg-[#050505]/95 backdrop-blur-md ${open ? 'z-[70]' : 'z-50'}`}>
                 <nav aria-label="Main" className="container mx-auto flex h-16 items-center justify-between gap-4 px-6">
                     <a href="#" onClick={close} className={`flex min-h-[44px] items-center rounded-md ${focusRing}`}>
                         <span className="nav-name whitespace-nowrap text-[1.35rem] font-bold leading-[1.3]">Sarang Kumbhar</span>
@@ -122,6 +127,7 @@ const Navbar = () => {
             {/* A sibling of the header: a blurred parent would trap a fixed panel inside the bar. */}
             <div
                 id="mobile-menu"
+                data-lenis-prevent
                 hidden={!open}
                 className="fixed inset-x-0 bottom-0 top-16 z-[70] overflow-y-auto overscroll-contain bg-[#050505] px-6 pb-24 pt-2 md:hidden"
             >
